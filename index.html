@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MK Store | شحن الألعاب الفوري</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#091326" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -25,13 +23,14 @@
       padding: 0;
     }
 
+    /* صورة خلفية الموقع + طبقة داكنة شفافة لتوضيح النصوص */
     body {
       position: relative;
       min-height: 100vh;
       background-color: var(--bg-main);
       background-image:
         linear-gradient(rgba(9, 19, 38, 0.82), rgba(9, 19, 38, 0.88)),
-        url('background.jpg');
+        url('background.jpg'); /* غيّر الاسم إلى اسم صورة الخلفية الحقيقي */
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -192,6 +191,7 @@
       background: var(--accent-hover);
     }
 
+    /* قسم قائمة الأسعار الجديدة */
     .price-list-section {
       margin-top: 45px;
       background: var(--bg-card);
@@ -385,7 +385,7 @@
 
   <header>
     <div class="brand">
-      <img src="icon-512.png" alt="MK Store Logo" />
+      <img src="logo.jpg" alt="MK Store Logo" />
       <h1>MK STORE</h1>
     </div>
     <span class="badge-pay">الدفع عبر شام كاش فقط</span>
@@ -406,6 +406,7 @@
 
     <div class="grid" id="products-grid"></div>
 
+    <!-- قائمة الأسعار الجديدة -->
     <section class="price-list-section" id="price-list">
       <h2>قائمة الأسعار المعتمدة</h2>
       <p class="subtitle">جميع الأسعار معروضة بالليرة السورية — اختر أي باقة لفتح نافذة الدفع عبر شام كاش.</p>
@@ -443,11 +444,13 @@
       </div>
 
       <form onsubmit="submitOrder(event)">
+        <!-- حقول الألعاب الأخرى (الأيدي) -->
         <div class="form-group" id="idFieldGroup">
           <label>معرّف اللاعب (ID) المطلوب شحنه:</label>
           <input type="text" id="playerId" placeholder="مثال: 5123456789" />
         </div>
 
+        <!-- حقول لعبة eFootball -->
         <div class="form-group" id="konamiEmailGroup" style="display: none;">
           <label>البريد كونامي:</label>
           <input type="email" id="konamiEmail" placeholder="أدخل البريد الإلكتروني لحساب كونامي" />
@@ -498,7 +501,9 @@
       { id: 21, category: 'efootball', tag: 'إي فوتبول', name: '5000 كوينز', price: 900000 }
     ];
 
+    // ضع رقم واتساب متجرك هنا بصيغة دولية بدون +
     const WHATSAPP_NUMBER = "963997094849";
+
     let selectedProduct = null;
 
     function formatPrice(val) {
@@ -507,7 +512,6 @@
 
     function renderProducts(filter = 'all') {
       const grid = document.getElementById('products-grid');
-      if (!grid) return;
       grid.innerHTML = '';
       const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
 
@@ -525,7 +529,6 @@
 
     function renderPriceList() {
       const tbody = document.getElementById('price-table-body');
-      if (!tbody) return;
       tbody.innerHTML = '';
 
       products.forEach(item => {
@@ -542,7 +545,7 @@
 
     function filterItems(cat, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      btn.classList.add('active');
       renderProducts(cat);
     }
 
@@ -633,22 +636,12 @@
         accountDetails +
         `- رقم عملية شام كاش: ${txId}`;
 
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-      const opened = window.open(whatsappUrl, '_blank');
-      if (!opened) {
-        window.location.href = whatsappUrl;
-      }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
       closeModal();
     }
 
     renderProducts();
     renderPriceList();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
