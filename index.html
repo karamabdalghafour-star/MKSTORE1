@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Store | Instant Top-Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #06050f;
+      --bg-card: #120f29;
+      --purple-neon: #a855f7;
+      --pink-neon: #ec4899;
+      --blue-neon: #38bdf8;
+      --grad-primary: linear-gradient(90deg, #6d28d9 0%, #9333ea 45%, #2563eb 100%);
+      --grad-border: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: rgba(168, 85, 247, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(147, 51, 234, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.16), transparent 40%),
+        linear-gradient(rgba(6, 5, 15, 0.9), rgba(6, 5, 15, 0.95)),
+        url('background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-light);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    .top-header {
+      background: var(--grad-primary);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 4px 22px rgba(109, 40, 217, 0.45);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(10, 8, 25, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 2px;
+      background: var(--grad-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .brand-title-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title-col .name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .brand-title-col .sub-pill {
+      font-size: 0.62rem;
+      background: rgba(6, 5, 15, 0.65);
+      color: #e9d5ff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 72, 153, 0.5);
+      width: fit-content;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-badge {
+      background: #0b0917;
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .wallet-pill {
+      background: rgba(6, 5, 15, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 3px 9px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .wallet-plus {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      color: #6d28d9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .app-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .promo-banner {
+      background: linear-gradient(90deg, rgba(88, 28, 135, 0.85), rgba(30, 58, 138, 0.85));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.22);
+    }
+
+    .promo-banner strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .promo-banner span {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #0c0a1a;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 12px;
+      padding: 10px 38px 10px 14px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--purple-neon);
+      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 2px 14px;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: #d8b4fe;
+      font-weight: 700;
+    }
+
+    .back-chip {
+      background: var(--grad-primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(20, 16, 46, 0.92) 0%, rgba(10, 8, 24, 0.96) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 16px;
+      padding: 8px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--purple-neon);
+      box-shadow: 0 8px 22px rgba(168, 85, 247, 0.28);
+    }
+
+    .poster-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #090716;
+      border: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pedestal-stage {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28), transparent 58%),
+        radial-gradient(circle at 50% 82%, rgba(217, 70, 239, 0.35), transparent 62%);
+    }
+
+    .neon-ring {
+      width: 76%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
+      box-shadow:
+        0 0 14px rgba(168, 85, 247, 0.65),
+        0 0 22px rgba(34, 211, 238, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      transform: translateY(-4px);
+    }
+
+    .neon-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #1e3a8a, #090716 78%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .pack-amount {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      line-height: 1.15;
+    }
+
+    .pack-unit {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #67e8f9;
+      margin-top: 2px;
+    }
+
+    .pedestal-base {
+      position: absolute;
+      bottom: 4px;
+      width: 84%;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #ec4899, #38bdf8, #a855f7);
+      filter: blur(1px);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.75);
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-top: 4px;
+    }
+
+    .card-price {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-top: 3px;
+      direction: ltr;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-content {
+      background: #100d24;
+      border: 1px solid var(--purple-neon);
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+    }
+
+    .shamcash-box {
+      background: #070512;
+      border: 1px dashed var(--blue-neon);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .shamcash-box img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+
+    .acc-name {
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.98rem;
+    }
+
+    .acc-id {
+      background: #151033;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      color: #67e8f9;
+      word-break: break-all;
+      margin: 8px 0;
+      user-select: all;
+    }
+
+    .copy-btn {
+      background: var(--grad-primary);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .copy-msg {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #34d399;
+      min-height: 18px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070512;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .btn-buy {
+      width: 100%;
+      background: var(--grad-primary);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(147, 51, 234, 0.4);
+    }
+
+    .fab-more {
+      position: fixed;
+      bottom: 78px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.5);
+      z-index: 110;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--grad-primary);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 6px 9px;
+      z-index: 120;
+      box-shadow: 0 -4px 20px rgba(109, 40, 217, 0.45);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 4px;
+      border-radius: 10px;
+    }
+
+    .nav-item .nav-ico {
+      font-size: 1.05rem;
+    }
+
+    .nav-item.active {
+      color: #fff;
+      background: rgba(6, 5, 15, 0.28);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 12px 10px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-right">
+      <button type="button" class="icon-btn" onclick="goBack()" title="رجوع">&#8594;</button>
+      <div class="brand-box" onclick="resetToHome()">
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="MK Store Logo" />
+        </div>
+        <div class="brand-title-col">
+          <span class="name">MK STORE</span>
+          <span class="sub-pill">ShamCash Payment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-left">
+      <span class="vip-badge">vip1</span>
+      <button type="button" class="wallet-pill" onclick="openWalletModal()">
+        <span class="wallet-plus">+</span>
+        <span>ShamCash</span>
+      </button>
+      <button type="button" class="icon-btn" onclick="openSupportWhatsApp()" title="واتساب">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <div class="promo-banner">
+      <div>
+        <strong>MK Store — Instant Top-Up via ShamCash</strong>
+        <span>اختر القسم من الصفحة الرئيسية، ثم حدد الخدمة أو الباقة وأكّد طلبك عبر واتساب.</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو باقة أو خدمة..." oninput="handleSearch()" />
+    </div>
+
+    <div class="section-head" id="mainSectionHead">
+      <h2 id="sectionHeading">الأقسام الرئيسية</h2>
+      <div id="headActions">
+        <span class="section-sub" id="sectionCount">5 أقسام</span>
+      </div>
+    </div>
+
+    <div class="grid" id="mainGrid"></div>
+
+    <div id="ordersSection" style="display: none;">
+      <div class="orders-list" id="ordersList"></div>
+    </div>
+
+    <footer>
+      جميع الحقوق محفوظة &copy; 2026 MK Store | ShamCash Only
+    </footer>
+  </main>
+
+  <button type="button" class="fab-more" onclick="openSupportWhatsApp()" title="مساعدة فورية">•••</button>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item" id="navCharge" onclick="openWalletModal()">
+      <span class="nav-ico">&#128179;</span>
+      <span>شحن</span>
+    </button>
+    <button type="button" class="nav-item" id="navOrders" onclick="showOrdersTab()">
+      <span class="nav-ico">&#128722;</span>
+      <span>الطلبات</span>
+    </button>
+    <button type="button" class="nav-item" id="navWallet" onclick="openWalletModal()">
+      <span class="nav-ico">&#128091;</span>
+      <span>المحفظة</span>
+    </button>
+    <button type="button" class="nav-item active" id="navHome" onclick="resetToHome()">
+      <span class="nav-ico">&#127968;</span>
+      <span>الرئيسية</span>
+    </button>
+  </nav>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <button type="button" class="close-btn" onclick="closeModal('orderModal')">&times;</button>
+      <h3 id="modalTitle" style="color: #d8b4fe; font-size: 1.08rem; direction: ltr; text-align: left;">Order Details</h3>
+      <p id="modalPrice" style="font-weight: 800; color: #38bdf8; margin-top: 4px; direction: ltr; text-align: left;"></p>
+
+      <div class="shamcash-box">
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 8px;">
+          امسح الرمز أو انسخ العنوان للتحويل عبر <strong>شام كاش</strong>:
+        </p>
+        <img src="shamcash.jpg" alt="باركود شام كاش" />
+        <div class="acc-name">أسعد نايف عبد الغفور</div>
+        <div class="acc-id" id="shamId">491564264af8a48a059976ad2459412a</div>
+        <button type="button" class="copy-btn" onclick="copyAddress()">نسخ عنوان المحفظة</button>
+        <span class="copy-msg" id="copyMsg"></span>
+      </div>
+
+      <form onsubmit="submitOrder(event)">
+        <div class="form-group" id="idFieldGroup">
+          <label>Player ID / Account Info:</label>
+          <input type="text" id="playerId" placeholder="Example: 5123456789" />
+        </div>
+
+        <div class="form-group" id="konamiEmailGroup" style="display: none;">
+          <label>Konami Email:</label>
+          <input type="email" id="konamiEmail" placeholder="Enter Konami account email" />
+        </div>
+
+        <div class="form-group" id="konamiPasswordGroup" style="display: none;">
+          <label>Konami Password:</label>
+          <input type="password" id="konamiPassword" placeholder="Enter Konami account password" />
+        </div>
+
+        <div class="form-group">
+          <label>ShamCash Transaction ID:</label>
+          <input type="text" id="txId" required placeholder="Enter ShamCash transaction ID" />
+        </div>
+        <button type="submit" class="btn-buy">تأكيد الطلب وإرساله عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="walletModal">
+    <div class="modal-content">
+      <button type="button" class="close-btn" onclick="closeModal('walletModal')">&times;</button>
+      <h3 style="color: #d8b4fe;">بيانات محفظة شام كاش</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+        الدفع حصري عبر ShamCash ثم إرسال رقم العملية مع طلبك.
+      </p>
+      <div class="shamcash-box">
+        <img src="shamcash.jpg" alt="باركود شام كاش" />
+        <div class="acc-name">أسعد نايف عبد الغفور</div>
+        <div class="acc-id" id="walletModalId">491564264af8a48a059976ad2459412a</div>
+        <button type="button" class="copy-btn" onclick="copyWalletModalAddress()">نسخ عنوان المحفظة</button>
+        <span class="copy-msg" id="walletCopyMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mainCategories = [
+      { key: 'games', title: 'الألعاب', badge: 'GAMES', sub: '7 Games', image: '1000122022.png' },
+      { key: 'ai', title: 'الذكاء الاصطناعي', badge: 'AI', sub: 'AI Tools', image: '1000122023.png' },
+      { key: 'vpn', title: 'اشتراكات vpn', badge: 'VPN', sub: 'Fast VPN', image: '1000122025.png' },
+      { key: 'vip_subs', title: 'قسم الاشتراكات المميزة', badge: 'VIP', sub: 'Subscriptions', image: '1000122024.png' },
+      { key: 'social', title: 'السوشيال ميديا', badge: 'SOCIAL', sub: 'Boost & Accounts', image: '1000122026.png' }
+    ];
+
+    const gamesList = [
+      { key: 'pubg', name: 'PUBG', badge: 'PUBG', sub: 'UC Packs', image: '1000122018.png' },
+      { key: 'freefire', name: 'Free Fire', badge: 'FF', sub: 'Diamonds & Passes', image: '1000122017.png' },
+      { key: 'efootball', name: 'Efootball', badge: 'PES', sub: 'Coins & Players', image: '1000122020.png' },
+      { key: 'jawaker', name: 'Jawaker', badge: 'JAWAKER', sub: 'Tokens', image: '1000122016.png' },
+      { key: 'brawlstars', name: 'Brawl Stars', badge: 'BRAWL', sub: 'Gems', image: '1000122019.png' },
+      { key: 'clashofclans', name: 'Clash of Clans', badge: 'COC', sub: 'Gems & Pass', image: '' },
+      { key: 'callofduty', name: 'Call of Duty', badge: 'CODM', sub: 'CP Packs', image: '' }
+    ];
+
+    const products = [
+      // Free Fire
+      { id: 1, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: '110', unit: 'Diamonds', name: '110 Diamonds', price: 170 },
+      { id: 2, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: '210', unit: 'Diamonds', name: '210 Diamonds', price: 330 },
+      { id: 3, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: '583', unit: 'Diamonds', name: '583 Diamonds', price: 800 },
+      { id: 4, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: '1188', unit: 'Diamonds', name: '1188 Diamonds', price: 1650 },
+      { id: 5, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: '2420', unit: 'Diamonds', name: '2420 Diamonds', price: 3300 },
+      { id: 22, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'Weekly', unit: 'Membership', name: 'Weekly Membership', price: 360 },
+      { id: 23, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'Monthly', unit: 'Membership', name: 'Monthly Membership', price: 1700 },
+      { id: 24, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'Booyah', unit: 'Pass', name: 'Booyah Pass', price: 600 },
+      { id: 25, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'LV.6', unit: 'Level Up', name: 'Level Up Pack LV.6', price: 8000 },
+      { id: 26, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'LV.10', unit: 'Level Up', name: 'Level Up Pack LV.10', price: 15000 },
+      { id: 27, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'LV.15', unit: 'Level Up', name: 'Level Up Pack LV.15', price: 15000 },
+      { id: 28, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'LV.20', unit: 'Level Up', name: 'Level Up Pack LV.20', price: 15000 },
+      { id: 29, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'LV.25', unit: 'Level Up', name: 'Level Up Pack LV.25', price: 15000 },
+      { id: 30, category: 'games', gameKey: 'freefire', tag: 'Free Fire', amount: 'LV.30', unit: 'Level Up', name: 'Level Up Pack LV.30', price: 200 },
+
+      // PUBG
+      { id: 6, category: 'games', gameKey: 'pubg', tag: 'PUBG', amount: '10', unit: 'UC', name: '10 UC', price: 30 },
+      { id: 7, category: 'games', gameKey: 'pubg', tag: 'PUBG', amount: '60', unit: 'UC', name: '60 UC', price: 160 },
+      { id: 8, category: 'games', gameKey: 'pubg', tag: 'PUBG', amount: '325', unit: 'UC', name: '325 UC', price: 780 },
+      { id: 9, category: 'games', gameKey: 'pubg', tag: 'PUBG', amount: '660', unit: 'UC', name: '660 UC', price: 1600 },
+      { id: 10, category: 'games', gameKey: 'pubg', tag: 'PUBG', amount: '1800', unit: 'UC', name: '1800 UC', price: 3900 },
+      { id: 11, category: 'games', gameKey: 'pubg', tag: 'PUBG', amount: '3850', unit: 'UC', name: '3850 UC', price: 7500 },
+      { id: 12, category: 'games', gameKey: 'pubg', tag: 'PUBG', amount: '8100', unit: 'UC', name: '8100 UC', price: 15000 },
+
+      // Efootball
+      { id: 13, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: 'Suarez', unit: 'Player', name: 'Suarez', price: 32500 },
+      { id: 14, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: 'Casillas', unit: 'Player', name: 'Casillas', price: 60000 },
+      { id: 15, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: '300', unit: 'Coins', name: '300 Coins', price: 60000 },
+      { id: 16, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: '500', unit: 'Coins', name: '500 Coins', price: 95000 },
+      { id: 17, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: '750', unit: 'Coins', name: '750 Coins', price: 140000 },
+      { id: 18, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: '1000', unit: 'Coins', name: '1000 Coins', price: 180000 },
+      { id: 19, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: '2000', unit: 'Coins', name: '2000 Coins', price: 340000 },
+      { id: 20, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: '3000', unit: 'Coins', name: '3000 Coins', price: 520000 },
+      { id: 21, category: 'games', gameKey: 'efootball', tag: 'Efootball', amount: '5000', unit: 'Coins', name: '5000 Coins', price: 900000 },
+
+      // باقي الألعاب
+      { id: 101, category: 'games', gameKey: 'jawaker', tag: 'Jawaker', amount: '10K', unit: 'Tokens', name: '10,000 Jawaker Tokens', price: 5000 },
+      { id: 102, category: 'games', gameKey: 'brawlstars', tag: 'Brawl Stars', amount: '30', unit: 'Gems', name: '30 Gems', price: 4500 },
+      { id: 103, category: 'games', gameKey: 'clashofclans', tag: 'Clash of Clans', amount: '80', unit: 'Gems', name: '80 Gems', price: 4000 },
+      { id: 104, category: 'games', gameKey: 'callofduty', tag: 'Call of Duty', amount: '80', unit: 'CP', name: '80 CP', price: 4000 },
+
+      // الذكاء الاصطناعي
+      { id: 201, category: 'ai', gameKey: null, tag: 'AI', amount: 'ChatGPT', unit: 'Plus', name: 'ChatGPT Plus (1 Month)', price: 85000 },
+      { id: 202, category: 'ai', gameKey: null, tag: 'AI', amount: 'Gemini', unit: 'Pro', name: 'Gemini Advanced (1 Month)', price: 85000 },
+
+      // اشتراكات VPN
+      { id: 301, category: 'vpn', gameKey: null, tag: 'VPN', amount: 'VPN', unit: '1 Month', name: 'VPN Subscription (1 Month)', price: 25000 },
+      { id: 302, category: 'vpn', gameKey: null, tag: 'VPN', amount: 'VPN', unit: '3 Months', name: 'VPN Subscription (3 Months)', price: 65000 },
+
+      // الاشتراكات المميزة
+      { id: 401, category: 'vip_subs', gameKey: null, tag: 'VIP Subscriptions', amount: 'YouTube', unit: 'Premium', name: 'YouTube Premium', price: 30000 },
+      { id: 402, category: 'vip_subs', gameKey: null, tag: 'VIP Subscriptions', amount: 'Telegram', unit: 'Premium', name: 'Telegram Premium', price: 45000 },
+      { id: 403, category: 'vip_subs', gameKey: null, tag: 'VIP Subscriptions', amount: 'CapCut', unit: 'Pro', name: 'CapCut Pro', price: 40000 },
+
+      // السوشيال ميديا
+      { id: 501, category: 'social', gameKey: null, tag: 'Social Media', amount: '1K', unit: 'Followers', name: '1K Instagram Followers', price: 15000 },
+      { id: 502, category: 'social', gameKey: null, tag: 'Social Media', amount: '1K', unit: 'Views', name: '1K TikTok Views', price: 5000 }
+    ];
+
+    const WHATSAPP_NUMBER = "963997094849";
+    let selectedProduct = null;
+    let currentCategory = null;
+    let currentGame = null;
+    let ordersHistory = [];
+
+    function formatPrice(val) {
+      return `${val.toLocaleString('en-US')} SYP`;
+    }
+
+    function posterCardHTML({ image, title, badge, sub, onClickAttr }) {
+      const safeImg = (image || '').replace(/"/g, '&quot;');
+      return `
+        <div class="card" ${onClickAttr}>
+          <div class="poster-box">
+            <img
+              src="${safeImg}"
+              alt="${title}"
+              onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';"
+            />
+          </div>
+          <div class="pedestal-stage" style="display:none;">
+            <div class="neon-ring">
+              <div class="neon-core">
+                <span class="pack-amount">${badge}</span>
+                <span class="pack-unit">${sub}</span>
+              </div>
+            </div>
+            <div class="pedestal-base"></div>
+          </div>
+          <div class="card-title">${title}</div>
+        </div>
+      `;
+    }
+
+    function packCardHTML(item) {
+      return `
+        <div class="card" onclick="openModal(${item.id})">
+          <div class="pedestal-stage">
+            <div class="neon-ring">
+              <div class="neon-core">
+                <span class="pack-amount">${item.amount}</span>
+                <span class="pack-unit">${item.unit}</span>
+              </div>
+            </div>
+            <div class="pedestal-base"></div>
+          </div>
+          <div>
+            <div class="card-title">${item.name}</div>
+            <div class="card-price">${formatPrice(item.price)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderView() {
+      document.getElementById('ordersSection').style.display = 'none';
+      const grid = document.getElementById('mainGrid');
+      const heading = document.getElementById('sectionHeading');
+      const actions = document.getElementById('headActions');
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      grid.style.display = 'grid';
+
+      if (q) {
+        const matches = products.filter(p =>
+          (!currentCategory || p.category === currentCategory) &&
+          (!currentGame || p.gameKey === currentGame) &&
+          (
+            p.name.toLowerCase().includes(q) ||
+            p.tag.toLowerCase().includes(q) ||
+            p.unit.toLowerCase().includes(q) ||
+            String(p.price).includes(q)
+          )
+        );
+        heading.innerText = 'نتائج البحث';
+        actions.innerHTML = `<button type="button" class="back-chip" onclick="resetToHome()">الرئيسية</button>`;
+        if (!matches.length) {
+          grid.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; color: var(--text-muted); padding: 24px;">لا توجد نتائج مطابقة.</p>`;
+          return;
+        }
+        grid.innerHTML = matches.map(item => packCardHTML(item)).join('');
+        return;
+      }
+
+      if (!currentCategory) {
+        heading.innerText = 'الأقسام الرئيسية';
+        actions.innerHTML = `<span class="section-sub">5 أقسام</span>`;
+        grid.innerHTML = mainCategories.map(cat =>
+          posterCardHTML({
+            image: cat.image,
+            title: cat.title,
+            badge: cat.badge,
+            sub: cat.sub,
+            onClickAttr: `onclick="openCategory('${cat.key}')"`
+          })
+        ).join('');
+        return;
+      }
+
+      if (currentCategory === 'games' && !currentGame) {
+        heading.innerText = 'الألعاب';
+        actions.innerHTML = `<button type="button" class="back-chip" onclick="resetToHome()">← الرئيسية</button>`;
+        grid.innerHTML = gamesList.map(g =>
+          posterCardHTML({
+            image: g.image,
+            title: g.name,
+            badge: g.badge,
+            sub: g.sub,
+            onClickAttr: `onclick="openGame('${g.key}')"`
+          })
+        ).join('');
+        return;
+      }
+
+      if (currentCategory === 'games' && currentGame) {
+        const gObj = gamesList.find(g => g.key === currentGame);
+        const packs = products.filter(p => p.gameKey === currentGame);
+        heading.innerText = gObj ? gObj.name : currentGame;
+        actions.innerHTML = `<button type="button" class="back-chip" onclick="openCategory('games')">← الألعاب</button>`;
+        grid.innerHTML = packs.map(item => packCardHTML(item)).join('');
+        return;
+      }
+
+      const cObj = mainCategories.find(c => c.key === currentCategory);
+      const secPacks = products.filter(p => p.category === currentCategory);
+      heading.innerText = cObj ? cObj.title : currentCategory;
+      actions.innerHTML = `<button type="button" class="back-chip" onclick="resetToHome()">← الرئيسية</button>`;
+      grid.innerHTML = secPacks.map(item => packCardHTML(item)).join('');
+    }
+
+    function openCategory(catKey) {
+      currentCategory = catKey;
+      currentGame = null;
+      document.getElementById('searchInput').value = '';
+      setActiveNav('navHome');
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGame(gameKey) {
+      currentCategory = 'games';
+      currentGame = gameKey;
+      document.getElementById('searchInput').value = '';
+      setActiveNav('navHome');
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToHome() {
+      currentCategory = null;
+      currentGame = null;
+      document.getElementById('searchInput').value = '';
+      setActiveNav('navHome');
+      renderView();
+    }
+
+    function goBack() {
+      if (document.getElementById('ordersSection').style.display !== 'none') {
+        resetToHome();
+      } else if (currentGame) {
+        openCategory('games');
+      } else if (currentCategory) {
+        resetToHome();
+      }
+    }
+
+    function handleSearch() {
+      renderView();
+    }
+
+    function setActiveNav(id) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    function showOrdersTab() {
+      setActiveNav('navOrders');
+      document.getElementById('mainGrid').style.display = 'none';
+      document.getElementById('sectionHeading').innerText = 'الطلبات';
+      document.getElementById('headActions').innerHTML = `<button type="button" class="back-chip" onclick="resetToHome()">← الرئيسية</button>`;
+      const ordersSec = document.getElementById('ordersSection');
+      const listEl = document.getElementById('ordersList');
+      ordersSec.style.display = 'block';
+
+      if (!ordersHistory.length) {
+        listEl.innerHTML = `<div class="order-item"><span>لم تقم بإرسال أي طلب في هذه الجلسة بعد.</span></div>`;
+        return;
+      }
+
+      listEl.innerHTML = ordersHistory.map(o => `
+        <div class="order-item">
+          <div>
+            <strong>${o.productName}</strong>
+            <div style="font-size:0.78rem; color:#c084fc;">${o.tag} • TX: ${o.txId}</div>
+          </div>
+          <span style="color:#38bdf8; font-weight:800; direction:ltr;">${formatPrice(o.price)}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleGameFields(isEfootball) {
+      const idGroup = document.getElementById('idFieldGroup');
+      const emailGroup = document.getElementById('konamiEmailGroup');
+      const passGroup = document.getElementById('konamiPasswordGroup');
+
+      const playerIdInput = document.getElementById('playerId');
+      const emailInput = document.getElementById('konamiEmail');
+      const passInput = document.getElementById('konamiPassword');
+
+      if (isEfootball) {
+        idGroup.style.display = 'none';
+        emailGroup.style.display = 'block';
+        passGroup.style.display = 'block';
+
+        playerIdInput.required = false;
+        playerIdInput.value = '';
+        emailInput.required = true;
+        passInput.required = true;
+      } else {
+        idGroup.style.display = 'block';
+        emailGroup.style.display = 'none';
+        passGroup.style.display = 'none';
+
+        playerIdInput.required = true;
+        emailInput.required = false;
+        emailInput.value = '';
+        passInput.required = false;
+        passInput.value = '';
+      }
+    }
+
+    function openModal(id) {
+      selectedProduct = products.find(p => p.id === id);
+      if (!selectedProduct) return;
+
+      document.getElementById('modalTitle').innerText = `${selectedProduct.tag} — ${selectedProduct.name}`;
+      document.getElementById('modalPrice').innerText = `Price: ${formatPrice(selectedProduct.price)}`;
+      document.getElementById('copyMsg').innerText = '';
+
+      toggleGameFields(selectedProduct.gameKey === 'efootball');
+      document.getElementById('orderModal').style.display = 'flex';
+    }
+
+    function openWalletModal() {
+      setActiveNav('navWallet');
+      document.getElementById('walletCopyMsg').innerText = '';
+      document.getElementById('walletModal').style.display = 'flex';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    function copyTextValue(text, msgEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => { msgEl.innerText = 'تم نسخ عنوان محفظة شام كاش بنجاح!'; })
+          .catch(() => { msgEl.innerText = 'حدّد العنوان وانسخه يدوياً.'; });
+      } else {
+        msgEl.innerText = 'حدّد العنوان وانسخه يدوياً.';
+      }
+    }
+
+    function copyAddress() {
+      const addr = document.getElementById('shamId').innerText.trim();
+      copyTextValue(addr, document.getElementById('copyMsg'));
+    }
+
+    function copyWalletModalAddress() {
+      const addr = document.getElementById('walletModalId').innerText.trim();
+      copyTextValue(addr, document.getElementById('walletCopyMsg'));
+    }
+
+    function openSupportWhatsApp() {
+      const helloMsg = encodeURIComponent('Hello MK Store, I need help with ShamCash top-up.');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${helloMsg}`, '_blank');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (!selectedProduct) return;
+
+      const txId = document.getElementById('txId').value.trim();
+      let accountDetails = '';
+
+      if (selectedProduct.gameKey === 'efootball') {
+        const konamiEmail = document.getElementById('konamiEmail').value.trim();
+        const konamiPassword = document.getElementById('konamiPassword').value.trim();
+        accountDetails =
+          `- Konami Email: ${konamiEmail}%0A` +
+          `- Konami Password: ${konamiPassword}%0A`;
+      } else {
+        const playerId = document.getElementById('playerId').value.trim();
+        accountDetails = `- Player ID / Info: ${playerId}%0A`;
+      }
+
+      ordersHistory.unshift({
+        productName: selectedProduct.name,
+        tag: selectedProduct.tag,
+        price: selectedProduct.price,
+        txId
+      });
+
+      const msg =
+        `Hello MK Store, new order confirmation:%0A` +
+        `- Category/Game: ${selectedProduct.tag}%0A` +
+        `- Item: ${selectedProduct.name}%0A` +
+        `- Amount (ShamCash): ${formatPrice(selectedProduct.price)}%0A` +
+        accountDetails +
+        `- ShamCash TX ID: ${txId}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+      e.target.reset();
+      closeModal('orderModal');
+    }
+
+    renderView();
+  </script>
+</body>
+</html>
